@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using FurnitureStore_Данилова.Classes;
 
 namespace FurnitureStore_Данилова.Pages
 {
@@ -20,9 +21,25 @@ namespace FurnitureStore_Данилова.Pages
     /// </summary>
     public partial class Main : Page
     {
+        public List<Item> items = new List<Item>();
+
         public Main()
         {
             InitializeComponent();
+            // добавляем элемент в коллекцию
+            items.Add(new Item("Шкаф", 20000, "kbgygj8c0u9jov_53541192.jpg"));
+            // вызываем метод генерации интерфейса
+            LoadItems();
+        }
+
+        /// <summary> Загрузка вещей </summary>
+        public void LoadItems() {
+            parent.Children.Clear(); // очищаем элемент parent
+
+            foreach (Item item in items) {
+                // добавляем элемент
+                parent.Children.Add(new Elements.Item(item));
+            }
         }
     }
 }

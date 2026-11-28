@@ -18,11 +18,23 @@ namespace FurnitureStore_Данилова
     /// <summary>
     /// Логика взаимодействия для MainWindow.xaml
     /// </summary>
+    /// 
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
+            // открываем страницу
+            OpenPage(new Pages.Main());
+        }
+
+        /// <summary>
+        /// Функция открытия страниц
+        /// </summary>
+        /// <param name="page">Страница которую необходимо открыть</param>
+        public void OpenPage(Page page)
+        {
+            frame.Navigate(page);
         }
     }
 }
